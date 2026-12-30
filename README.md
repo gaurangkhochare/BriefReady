@@ -1,6 +1,6 @@
 # BriefReady
 
-Turns vague client messages into evidence-backed project briefs. Team Khaos Governs Reality.
+Turns vague client messages into evidence-backed project briefs. Made by Team Khaos Governs Reality for CodePulse Hackathon.
 
 ## Run (Python 3.13+)
 
