@@ -1,11 +1,11 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { Check, Copy, FileCheck2 } from 'lucide-react'
+import { Check, Copy, ListCheck } from 'lucide-react'
 
 export function Logo({ light }) {
   return (
     <Link to="/" className={`flex items-center gap-2 text-lg font-semibold tracking-tight ${light ? 'text-white' : 'text-navy'}`}>
-      <span className="grid size-8 place-items-center rounded-lg bg-navy ring-1 ring-white/10"><FileCheck2 className="size-5 text-teal-400" /></span>
+      <span className="grid size-8 place-items-center rounded-lg bg-navy ring-1 ring-white/10"><ListCheck className="size-5 text-teal-400" /></span>
       BriefReady
     </Link>
   )
@@ -43,7 +43,7 @@ export async function copyText(text) {
 export function CopyButton({ text, label = 'Copy', className = 'btn-ghost' }) {
   const [done, setDone] = useState(false)
   return (
-    <button className={`${className} !px-3 !py-1.5`} onClick={async () => { await copyText(text); setDone(true); setTimeout(() => setDone(false), 1500) }}>
+    <button className={`${className} px-3! py-1.5!`} onClick={async () => { await copyText(text); setDone(true); setTimeout(() => setDone(false), 1500) }}>
       {done ? <Check className="size-4" /> : <Copy className="size-4" />}{done ? 'Copied' : label}
     </button>
   )

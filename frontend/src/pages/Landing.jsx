@@ -76,14 +76,14 @@ export default function Landing() {
             {features.map(([Icon, title, text]) => (
               <div key={title} className="card p-6 transition hover:-translate-y-0.5 hover:shadow-md"><Icon className="size-6 text-teal-600" /><h3 className="mt-4 font-semibold text-navy">{title}</h3><p className="mt-2 text-sm text-slate-600">{text}</p></div>
             ))}
-            <div className="flex flex-col justify-center rounded-xl bg-navy p-6 text-white"><h3 className="text-lg font-semibold">Start with one message.</h3><Link to="/app/new" className="btn-primary mt-4 self-start">New analysis <ArrowRight className="size-4" /></Link></div>
+            <div className="card flex flex-col justify-center rounded-xl bg-white text-navy p-6"><h3 className="text-xl font-bold">Start with a message.</h3><Link to="/app/new" className="btn-primary mt-4 self-start">New analysis <ArrowRight className="size-6" /></Link></div>
           </div>
         </div>
       </section>
 
       <footer className="border-t border-slate-200">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-8 text-sm text-slate-500">
-          <Logo /><p>Code Syndicates · TryHackMe Hackathon, Round 2</p>
+          <Logo /><p>Team Khaos Governs Reality · CodePulse India, Round 2</p>
         </div>
       </footer>
     </div>
