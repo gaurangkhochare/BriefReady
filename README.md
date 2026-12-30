@@ -16,6 +16,12 @@ uvicorn app.main:app
 
 Open http://127.0.0.1:8000 (API docs at /docs).
 
+## Deploy on Vercel
+
+The root `vercel.json` configures separate `backend` (FastAPI) and `frontend` (Vite) services. The frontend is public at `/`; `/api/*` is routed to the backend. The frontend calls the API on the same origin, so there are no inter-service bindings.
+
+The backend currently uses a local SQLite database. Vercel function filesystems are not durable, so use a persistent external database before deploying this as a production app.
+
 ## Develop (Node 20.19+ or 22.12+)
 
 Run the backend with `uvicorn app.main:app --reload`, then:
