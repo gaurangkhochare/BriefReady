@@ -1,15 +1,15 @@
 # BriefReady
 
-Turns vague client messages into evidence-backed project briefs. Team Code Syndicates.
+Turns vague client messages into evidence-backed project briefs. Team Khaos Governs Reality.
 
-## Run (Python 3.10+)
+## Run (Python 3.13+)
 
 The frontend is already built, so only Python is needed.
 
 ```bash
 cd backend
 python -m venv .venv
-.venv\Scripts\activate          # Windows  (macOS/Linux: source .venv/bin/activate)
+.venv\Scripts\Activate  # Windows (macOS/Linux: source .venv/Scripts/Activate)
 pip install -r requirements.txt
 uvicorn app.main:app
 ```
