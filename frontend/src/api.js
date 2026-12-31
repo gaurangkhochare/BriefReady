@@ -1,5 +1,7 @@
+const API_BASE_URL = (import.meta.env.API_BASE_URL ?? "").replace(/\/+$/, "")
+
 async function request(path, method = 'GET', body) {
-  let res
+  let res, url = `${API_BASE_URL}/api${path}`
   try {
     res = await fetch(`/api${path}`, {
       method,

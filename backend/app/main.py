@@ -1,11 +1,13 @@
 import re
 import time
+import os
 from collections import defaultdict, deque
 from pathlib import Path
 
 from fastapi import Depends, FastAPI, HTTPException, Request, Response
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import FileResponse, HTMLResponse, JSONResponse
+from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
@@ -19,6 +21,20 @@ from .schemas import MAX_SEGMENTS, AnalyzeIn, AssumptionIn, BriefContent, RiskPa
 
 Base.metadata.create_all(engine)
 app = FastAPI(title="BriefReady API", version="1.0")
+
+origins = [
+    origin.strip()
+    for origin in os.getenv("ALLOWED_ORIGINS", "http://localhost:5173").split(",")
+    if origin.strip()
+]
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=origins,
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 RATE_LIMIT, WINDOW = 20, 60
 hits: dict[str, deque] = defaultdict(deque)
