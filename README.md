@@ -18,9 +18,17 @@ Open http://127.0.0.1:8000 (API docs at /docs).
 
 ## Deploy on Vercel
 
-The root `vercel.json` configures separate `backend` (FastAPI) and `frontend` (Vite) services. The frontend is public at `/`; `/api/*` is routed to the backend. The frontend calls the API on the same origin, so there are no inter-service bindings.
+Deploy `backend` and `frontend` as two Vercel projects:
 
-The backend currently uses a local SQLite database. Vercel function filesystems are not durable, so use a persistent external database before deploying this as a production app.
+1. **Backend** (Root Directory: `backend`)
+   - Entrypoint: `backend/index.py` (routed via `backend/vercel.json`)
+   - Environment variables:
+     - `DATABASE_URL` (or `POSTGRES_URL`): PostgreSQL connection string (e.g., Neon, Supabase, or Vercel Postgres). Without it, the app falls back to local SQLite for development/tests.
+     - `ALLOWED_ORIGINS`: Comma-separated list of allowed frontend origins (e.g., `https://your-frontend.vercel.app`).
+2. **Frontend** (Root Directory: `frontend`)
+   - Framework preset: Vite (SPA routing via `frontend/vercel.json`)
+   - Environment variables:
+     - `VITE_API_BASE_URL`: Your deployed backend URL (e.g., `https://your-backend.vercel.app`).
 
 ## Develop (Node 20.19+ or 22.12+)
 
